@@ -1,18 +1,1010 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243a"><title>IPR-R First Responder | Practice CBT</title><style>
-:root{--navy:#10243a;--blue:#1769aa;--pale:#eef4f9;--ink:#172536;--muted:#617184;--line:#d8e0e8;--green:#16845b;--red:#b83a3a}*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif}.top{background:var(--navy);color:white;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:.02em}.sub{opacity:.75;font-size:12px}.wrap{max-width:1050px;margin:28px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 30px #18324a0c}.hidden{display:none!important}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:0 0 12px}h2{margin:0 0 12px;font-size:22px}.muted{color:var(--muted)}.field{display:block;font-weight:700;margin:22px 0 7px}input[type=text]{width:100%;max-width:500px;border:1px solid #b9c6d3;border-radius:9px;padding:13px;font:inherit}.btn{border:0;border-radius:9px;padding:12px 18px;font:700 15px inherit;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#e9eff5;color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{background:#fff8e7;border:1px solid #ead7a2;padding:13px 15px;border-radius:10px;margin:18px 0}.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.timer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--navy);color:white;padding:9px 14px;border-radius:9px}.progress{height:8px;background:#e6edf3;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress>div{height:100%;background:var(--blue);width:0}.question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14px}.question{font-size:21px;font-weight:700;margin:18px 0 22px;line-height:1.4}.option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:14px;margin:10px 0;cursor:pointer}.option:hover{border-color:var(--blue);background:#f8fbff}.option.selected{border:2px solid var(--blue);background:#eef6ff;padding:13px}.option input{margin-top:5px;accent-color:var(--blue)}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}.qgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:12px}.qnum{border:1px solid var(--line);border-radius:7px;background:white;padding:8px 0;cursor:pointer}.qnum.done{background:#e7f3ed;border-color:#8cc8a8}.qnum.current{outline:2px solid var(--blue)}.qnum.flag{box-shadow:inset 0 -3px #e5a32b}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.small{font-size:13px}.result{font-size:46px;font-weight:850;color:var(--navy)}.domain-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;gap:15px}.feedback-card{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.feedback-card.weak{border-left:5px solid var(--red);background:#fffafa}.feedback-card.good{border-left:5px solid var(--green)}.pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:800;background:#fce1df;color:#9c1c13}.pill.good{background:#e2f4eb;color:#126443}.chapter{font-size:13px;color:var(--muted);margin-top:8px}.section-gap{margin-top:28px}.footer{font-size:12px;color:var(--muted);text-align:center;margin:20px 0 35px}@media(max-width:650px){.panel{padding:18px}.qgrid{grid-template-columns:repeat(5,1fr)}.question{font-size:18px}.top{padding:14px}}
-</style></head><body><header class="top"><div><div class="brand">IPR-R FIRST RESPONDER</div><div class="sub">Computer-based practice examination</div></div><div class="sub">Independent educational simulator</div></header><main class="wrap">
-<section id="welcome" class="panel"><h1>Practice cognitive examination</h1><p class="muted">A scenario-based practice test designed around the IPR-R First Responder content outline. Enter the student's name to begin.</p><div class="notice"><b>Practice material only.</b> This is not an official IPR/IBSC examination, does not reproduce protected exam questions, and does not confer certification. Clinical actions must follow current training, medical direction and local protocols.</div><label class="field" for="student">Student full name</label><input id="student" type="text" maxlength="100" placeholder="Enter student's name" autocomplete="name"><label class="field" for="className">Class / Cohort</label><input id="className" type="text" maxlength="100" placeholder="Example: EMR Cohort 2026-A"><p class="muted small">The exam draws 100 questions at random from a 129-question practice bank. Time limit: 90 minutes. One question is displayed at a time. You may navigate, change answers and leave items unanswered.</p><button id="start" class="btn">Start examination</button><p id="loadError" class="small" style="color:var(--red)"></p></section>
-<section id="exam" class="panel hidden"><div class="meta"><div><b id="candidate"></b><div class="muted small" id="domainLabel"></div></div><div class="timer" id="timer">90:00</div></div><div class="progress"><div id="bar"></div></div><div class="question-head"><span id="counter">Question 1 of 100</span><div class="tools"><button id="flag" class="btn secondary small">☆ Mark for review</button><button id="toggleGrid" class="btn secondary small">Question list</button></div></div><div id="question" class="question"></div><div id="options"></div><div class="nav"><button id="prev" class="btn secondary">Previous</button><div class="tools"><button id="next" class="btn">Next</button><button id="finish" class="btn" style="background:#176c4b">Submit exam</button></div></div><div id="gridWrap" class="hidden"><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><b>Question navigator</b><div class="muted small">Green = answered · gold underline = marked for review</div><div class="qgrid" id="qgrid"></div></div></section>
-<section id="results" class="panel hidden"><h1>Exam submitted</h1><p class="muted" id="resultName"></p><div class="result" id="resultPct">—</div><p id="resultScore"></p><div class="notice" id="saveStatus">Saving result…</div><h2>Performance by content area</h2><div id="breakdown"></div><h2 class="section-gap">Priority reinforcement topics</h2><div id="weakAreas"></div><h2 class="section-gap">Question-by-question feedback</h2><p class="muted small">For each item, review the explanation and the related AAOS textbook chapter(s). Chapter mapping is a study guide, not a page-level citation.</p><div id="itemFeedback"></div><p class="muted small">This score is for practice and is not an IPR certification result or passing determination.</p><button class="btn" onclick="location.reload()">Return to start</button></section>
-<div class="footer">Educational practice tool · Use current clinical guidelines and local protocols · Results are stored in the configured Google Sheet.</div></main>
+
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>IPR-R Primer Respondiente | Examen de práctica</title>
+
+<style>
+:root {
+  --navy:#10243a;
+  --blue:#1769aa;
+  --green:#16845b;
+  --red:#b83a3a;
+  --gold:#e5a32b;
+  --bg:#f3f6f9;
+  --panel:#ffffff;
+  --ink:#172536;
+  --muted:#617184;
+  --line:#d8e0e8;
+  --pale:#eef4f9;
+  --option-hover:#f8fbff;
+  --selected:#eef6ff;
+  --notice-bg:#fff8e7;
+  --notice-border:#ead7a2;
+  --weak-bg:#fffafa;
+  --done-bg:#e7f3ed;
+  --done-border:#8cc8a8;
+  --timer-bg:#10243a;
+  --shadow:0 8px 30px #18324a0c;
+}
+
+[data-theme="dark"] {
+  --bg:#101923;
+  --panel:#192634;
+  --ink:#e8eef5;
+  --muted:#a7b5c5;
+  --line:#354657;
+  --pale:#243647;
+  --option-hover:#22364a;
+  --selected:#203c57;
+  --notice-bg:#3a3425;
+  --notice-border:#76643a;
+  --weak-bg:#382729;
+  --done-bg:#203d33;
+  --done-border:#39785c;
+  --timer-bg:#0b1420;
+  --shadow:0 8px 30px #00000025;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.5 Inter,system-ui,Arial,sans-serif;
+  transition:background .2s,color .2s;
+}
+
+.top {
+  background:var(--navy);
+  color:white;
+  padding:17px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  font-weight:800;
+  letter-spacing:.02em;
+}
+
+.sub {
+  opacity:.75;
+  font-size:12px;
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.theme-btn {
+  border:1px solid #ffffff55;
+  border-radius:9px;
+  padding:9px 13px;
+  color:white;
+  background:#ffffff12;
+  font:600 13px inherit;
+  cursor:pointer;
+}
+
+.theme-btn:hover {
+  background:#ffffff25;
+}
+
+.wrap {
+  max-width:1050px;
+  margin:28px auto;
+  padding:0 16px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+.hidden {display:none!important}
+
+h1 {
+  font-size:clamp(25px,4vw,36px);
+  line-height:1.15;
+  margin:0 0 12px;
+}
+
+h2 {
+  margin:0 0 12px;
+  font-size:22px;
+}
+
+p {margin-top:10px}
+
+.muted {color:var(--muted)}
+
+.field {
+  display:block;
+  font-weight:700;
+  margin:22px 0 7px;
+}
+
+input[type=text] {
+  width:100%;
+  max-width:500px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:13px;
+  font:inherit;
+  background:var(--panel);
+  color:var(--ink);
+}
+
+input[type=text]:focus {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font:700 15px inherit;
+  cursor:pointer;
+  background:var(--blue);
+  color:white;
+}
+
+.btn.secondary {
+  background:var(--pale);
+  color:var(--ink);
+}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.notice {
+  background:var(--notice-bg);
+  border:1px solid var(--notice-border);
+  padding:13px 15px;
+  border-radius:10px;
+  margin:18px 0;
+}
+
+.meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.timer {
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  background:var(--timer-bg);
+  color:white;
+  padding:9px 14px;
+  border-radius:9px;
+}
+
+.progress {
+  height:8px;
+  background:var(--pale);
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0 20px;
+}
+
+.progress>div {
+  height:100%;
+  background:var(--blue);
+  width:0;
+}
+
+.question-head {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.question {
+  font-size:21px;
+  font-weight:700;
+  margin:18px 0 22px;
+  line-height:1.4;
+}
+
+.option {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:14px;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+.option:hover {
+  border-color:var(--blue);
+  background:var(--option-hover);
+}
+
+.option.selected {
+  border:2px solid var(--blue);
+  background:var(--selected);
+  padding:13px;
+}
+
+.option input {
+  margin-top:5px;
+  accent-color:var(--blue);
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+
+.qgrid {
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:7px;
+  margin-top:12px;
+}
+
+.qnum {
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel);
+  color:var(--ink);
+  padding:8px 0;
+  cursor:pointer;
+}
+
+.qnum.done {
+  background:var(--done-bg);
+  border-color:var(--done-border);
+}
+
+.qnum.current {
+  outline:2px solid var(--blue);
+}
+
+.qnum.flag {
+  box-shadow:inset 0 -3px var(--gold);
+}
+
+.tools {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.small {font-size:13px}
+
+.result {
+  font-size:46px;
+  font-weight:850;
+  color:var(--ink);
+}
+
+.domain-row {
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:10px 0;
+  gap:15px;
+}
+
+.feedback-card {
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+}
+
+.feedback-card.weak {
+  border-left:5px solid var(--red);
+  background:var(--weak-bg);
+}
+
+.feedback-card.good {
+  border-left:5px solid var(--green);
+}
+
+.pill {
+  display:inline-block;
+  border-radius:20px;
+  padding:3px 9px;
+  font-size:12px;
+  font-weight:800;
+  background:#fce1df;
+  color:#9c1c13;
+}
+
+.pill.good {
+  background:#e2f4eb;
+  color:#126443;
+}
+
+.chapter {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.section-gap {margin-top:28px}
+
+.footer {
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+  margin:20px 0 35px;
+}
+
+@media(max-width:650px) {
+  .panel {padding:18px}
+  .qgrid {grid-template-columns:repeat(5,1fr)}
+  .question {font-size:18px}
+  .top {padding:14px}
+  .top-actions {gap:6px}
+  .theme-btn {padding:8px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div>
+    <div class="brand">IPR-R PRIMER RESPONDIENTE</div>
+    <div class="sub">Examen computarizado de práctica</div>
+  </div>
+
+  <div class="top-actions">
+    <div class="sub">Simulador educativo independiente</div>
+    <button id="themeToggle" class="theme-btn" type="button">
+      🌙 Modo oscuro
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="welcome" class="panel">
+  <h1>Examen cognitivo de práctica</h1>
+
+  <p class="muted">
+    Examen de práctica basado en escenarios y en el temario
+    de IPR-R Primer Respondiente. Ingresa los datos del estudiante
+    para comenzar.
+  </p>
+
+  <div class="notice">
+    <b>Material exclusivamente educativo.</b>
+    Este no es un examen oficial de IPR/IBSC, no reproduce preguntas
+    protegidas ni otorga certificación. Las acciones clínicas deben
+    seguir la formación vigente, la dirección médica y los protocolos locales.
+  </div>
+
+  <label class="field" for="student">
+    Nombre completo del estudiante
+  </label>
+
+  <input
+    id="student"
+    type="text"
+    maxlength="100"
+    placeholder="Ingresa el nombre completo"
+    autocomplete="name"
+  >
+
+  <label class="field" for="className">
+    Clase / Grupo
+  </label>
+
+  <input
+    id="className"
+    type="text"
+    maxlength="100"
+    value="REM Comayagua-2026"
+    placeholder="Ejemplo: REM Comayagua-2026"
+  >
+
+  <p class="muted small">
+    El examen selecciona 150 preguntas de un banco de 200 preguntas
+    de práctica. Tiempo límite: 90 minutos. Se presenta una pregunta
+    a la vez. Puedes navegar entre preguntas, cambiar tus respuestas
+    y dejar preguntas sin contestar.
+  </p>
+
+  <button id="start" class="btn">
+    Iniciar examen
+  </button>
+
+  <p id="loadError" class="small" style="color:var(--red)"></p>
+</section>
+
+<section id="exam" class="panel hidden">
+
+  <div class="meta">
+    <div>
+      <b id="candidate"></b>
+      <div class="muted small" id="domainLabel"></div>
+    </div>
+
+    <div class="timer" id="timer">90:00</div>
+  </div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div class="question-head">
+    <span id="counter">Pregunta 1 de 150</span>
+
+    <div class="tools">
+      <button id="flag" class="btn secondary small">
+        ☆ Marcar para revisar
+      </button>
+
+      <button id="toggleGrid" class="btn secondary small">
+        Lista de preguntas
+      </button>
+    </div>
+  </div>
+
+  <div id="question" class="question"></div>
+  <div id="options"></div>
+
+  <div class="nav">
+    <button id="prev" class="btn secondary">Anterior</button>
+
+    <div class="tools">
+      <button id="next" class="btn">Siguiente</button>
+
+      <button id="finish" class="btn" style="background:#176c4b">
+        Entregar examen
+      </button>
+    </div>
+  </div>
+
+  <div id="gridWrap" class="hidden">
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <b>Navegador de preguntas</b>
+
+    <div class="muted small">
+      Verde = contestada · Subrayado dorado = marcada para revisar
+    </div>
+
+    <div class="qgrid" id="qgrid"></div>
+  </div>
+</section>
+
+<section id="results" class="panel hidden">
+
+  <h1>Examen finalizado</h1>
+
+  <p class="muted" id="resultName"></p>
+
+  <div class="result" id="resultPct">—</div>
+
+  <p id="resultScore"></p>
+
+  <div class="notice" id="saveStatus">
+    Guardando resultado…
+  </div>
+
+  <h2>Rendimiento por área de contenido</h2>
+  <div id="breakdown"></div>
+
+  <h2 class="section-gap">Temas prioritarios para reforzar</h2>
+  <div id="weakAreas"></div>
+
+  <h2 class="section-gap">Retroalimentación pregunta por pregunta</h2>
+
+  <p class="muted small">
+    En cada pregunta, revisa la explicación y los capítulos relacionados
+    del libro AAOS Primer Respondiente en Emergencias Médicas.
+    Las referencias de capítulos son una guía de estudio.
+  </p>
+
+  <div id="itemFeedback"></div>
+
+  <p class="muted small">
+    Este puntaje es únicamente de práctica; no representa un resultado
+    oficial ni determina la aprobación de la certificación IPR.
+  </p>
+
+  <button class="btn" onclick="location.reload()">
+    Volver al inicio
+  </button>
+</section>
+
+<div class="footer">
+  Herramienta educativa de práctica · Sigue las guías clínicas vigentes
+  y los protocolos locales · Los resultados se guardan en la hoja de
+  cálculo de Google configurada.
+</div>
+
+</main>
+
 <script>
-const API_EXAM='/api/exam',API_SUBMIT='/api/submit';let exam=null,idx=0,answers={},flags={},seconds=5400,startedAt=0,studentName='',className='',timerId=null,submitting=false;
-const $=id=>document.getElementById(id);function show(id){['welcome','exam','results'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-$('start').onclick=async()=>{studentName=$('student').value.trim();className=$('className').value.trim();if(studentName.length<2){$('loadError').textContent='Please enter the student full name.';return;}if(className.length<1){$('loadError').textContent='Please enter the class or cohort.';return;} $('start').disabled=true;$('loadError').textContent='Loading question set…';try{const r=await fetch(API_EXAM);const data=await r.json();if(!data.ok)throw new Error(data.error||'Could not load exam');exam=data;seconds=data.minutes*60;startedAt=Date.now();$('candidate').textContent=studentName;$('loadError').textContent='';show('exam');render();timerId=setInterval(tick,1000);}catch(e){$('loadError').textContent=e.message;$('start').disabled=false;}};
-function tick(){seconds--;const m=Math.floor(seconds/60),s=seconds%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds<=300)$('timer').style.background='#9b3333';if(seconds<=0){clearInterval(timerId);submitExam(true);}}
-function render(){const q=exam.questions[idx];$('counter').textContent=`Question ${idx+1} of ${exam.questions.length}`;$('domainLabel').textContent=q.domain;$('question').textContent=q.question;$('bar').style.width=((idx+1)/exam.questions.length*100)+'%';$('options').innerHTML='';q.options.forEach((opt,i)=>{const label=document.createElement('label');label.className='option'+(answers[q.id]===i?' selected':'');const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.checked=answers[q.id]===i;radio.onchange=()=>{answers[q.id]=i;render();};const span=document.createElement('span');span.textContent=String.fromCharCode(65+i)+'. '+opt;label.append(radio,span);$('options').append(label);});$('prev').disabled=idx===0;$('next').disabled=idx===exam.questions.length-1;$('flag').textContent=flags[q.id]?'★ Marked for review':'☆ Mark for review';renderGrid();}
-function renderGrid(){const grid=$('qgrid');grid.innerHTML='';exam.questions.forEach((q,i)=>{const b=document.createElement('button');b.className='qnum'+(answers[q.id]!==undefined?' done':'')+(idx===i?' current':'')+(flags[q.id]?' flag':'');b.textContent=i+1;b.onclick=()=>{idx=i;render();};grid.append(b);});}
-$('prev').onclick=()=>{if(idx>0){idx--;render();}};$('next').onclick=()=>{if(idx<exam.questions.length-1){idx++;render();}};$('flag').onclick=()=>{const id=exam.questions[idx].id;flags[id]=!flags[id];render();};$('toggleGrid').onclick=()=>$('gridWrap').classList.toggle('hidden');$('finish').onclick=()=>{const unanswered=exam.questions.filter(q=>answers[q.id]===undefined).length;const msg=unanswered?`You have ${unanswered} unanswered question(s). Submit anyway?`:'Submit your exam now?';if(confirm(msg))submitExam(false);};
-async function submitExam(auto){if(submitting)return;submitting=true;clearInterval(timerId);$('finish').disabled=true;const ids=exam.questions.map(q=>q.id);try{const r=await fetch(API_SUBMIT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',studentName,className,answers,questionIds:ids,startedAt,attemptId:crypto.randomUUID()})});const data=await r.json();if(!data.ok)throw new Error(data.error||'Could not save results');showResults(data);}catch(e){$('finish').disabled=false;submitting=false;alert('Your local score could not be recorded: '+e.message+'. Please check the connection and submit again.');}}
-function showResults(d){show('results');$('resultName').textContent='Student: '+d.studentName+' · Class: '+d.className;$('resultPct').textContent=d.percentage.toFixed(1)+'%';$('resultScore').textContent=`${d.correct} correct out of ${d.total} questions · ${Math.floor(d.elapsedSeconds/60)} min ${d.elapsedSeconds%60} sec`;$('saveStatus').textContent='Result successfully recorded in Google Sheets. Attempt ID: '+d.attemptId;const box=$('breakdown');box.innerHTML='';Object.entries(d.domainStats).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,v])=>{const row=document.createElement('div');row.className='domain-row';const pct=Math.round(v.correct/v.total*100);row.innerHTML=`<span>${name}</span><b>${v.correct}/${v.total} (${pct}%)</b>`;box.append(row);});const weak=$('weakAreas');weak.innerHTML='';if(!d.weakTopics.length){weak.textContent='No topic fell below the 70% practice reinforcement threshold in this attempt. Continue reviewing all domains.';}else{d.weakTopics.forEach(t=>{const row=document.createElement('div');row.className='feedback-card weak';row.innerHTML=`<b>${esc(t.name)}</b><div><span class="pill">Reinforce · ${t.percentage}%</span> <span class="muted small">${t.correct}/${t.total} correct</span></div>`;weak.append(row);});}const items=$('itemFeedback');items.innerHTML='';d.itemFeedback.forEach((it,i)=>{const card=document.createElement('article');card.className='feedback-card '+(it.isCorrect?'good':'weak');const badge=it.isCorrect?'<span class="pill good">Correct</span>':'<span class="pill">Needs reinforcement</span>';const chapters=(it.chapterRefs||[]).map(c=>`Chapter ${esc(c.chapter)} — ${esc(c.title)}`).join(' · ');card.innerHTML=`<div class="question-head"><b>Question ${i+1} · ${esc(it.domain)}</b>${badge}</div><p><b>${esc(it.question)}</b></p><p class="small"><b>Your answer:</b> ${esc(it.selectedAnswer)}<br><b>Best answer:</b> ${esc(it.correctAnswer)}</p><p>${esc(it.explanation)}</p><p class="small"><b>Reinforce:</b> ${esc(it.reinforcement)}</p><div class="chapter"><b>Read in AAOS Primer Respondiente en Emergencias Médicas:</b> ${chapters||'See the relevant section for this domain.'}</div>`;items.append(card);});}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-</script></body></html>
+const API_EXAM = '/api/exam';
+const API_SUBMIT = '/api/submit';
+
+let exam = null;
+let idx = 0;
+let answers = {};
+let flags = {};
+let seconds = 5400;
+let startedAt = 0;
+let studentName = '';
+let className = '';
+let timerId = null;
+let submitting = false;
+
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  ['welcome','exam','results'].forEach(x => {
+    $(x).classList.toggle('hidden', x !== id);
+  });
+}
+
+/* MODO CLARO / OSCURO */
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+
+  const button = $('themeToggle');
+
+  if (theme === 'dark') {
+    button.textContent = '☀️ Modo claro';
+  } else {
+    button.textContent = '🌙 Modo oscuro';
+  }
+
+  try {
+    localStorage.setItem('iprr-theme', theme);
+  } catch(e) {}
+}
+
+let savedTheme = 'light';
+
+try {
+  savedTheme = localStorage.getItem('iprr-theme') || 'light';
+} catch(e) {}
+
+setTheme(savedTheme);
+
+$('themeToggle').onclick = () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+};
+
+/* INICIAR EXAMEN */
+
+$('start').onclick = async () => {
+
+  studentName = $('student').value.trim();
+
+  className = $('className').value.trim() || 'REM Comayagua-2026';
+
+  if (studentName.length < 2) {
+    $('loadError').textContent =
+      'Por favor, ingresa el nombre completo del estudiante.';
+    return;
+  }
+
+  if (className.length < 1) {
+    $('loadError').textContent =
+      'Por favor, ingresa la clase o el grupo.';
+    return;
+  }
+
+  $('start').disabled = true;
+  $('loadError').textContent = 'Cargando las preguntas…';
+
+  try {
+    const r = await fetch(API_EXAM);
+    const data = await r.json();
+
+    if (!data.ok) {
+      throw new Error(data.error || 'No se pudo cargar el examen.');
+    }
+
+    exam = data;
+
+    if (!Array.isArray(exam.questions) || exam.questions.length === 0) {
+      throw new Error('El servidor no devolvió preguntas.');
+    }
+
+    if (exam.questions.length !== 150) {
+      throw new Error(
+        `El servidor devolvió ${exam.questions.length} preguntas. Se esperaban 150.`
+      );
+    }
+
+    seconds = data.minutes * 60;
+    startedAt = Date.now();
+
+    $('candidate').textContent = studentName;
+    $('loadError').textContent = '';
+
+    show('exam');
+    render();
+
+    timerId = setInterval(tick, 1000);
+
+  } catch(e) {
+    $('loadError').textContent = e.message;
+    $('start').disabled = false;
+  }
+};
+
+/* TEMPORIZADOR */
+
+function tick() {
+  seconds--;
+
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+
+  $('timer').textContent =
+    String(m).padStart(2,'0') + ':' +
+    String(s).padStart(2,'0');
+
+  if (seconds <= 300) {
+    $('timer').style.background = '#9b3333';
+  }
+
+  if (seconds <= 0) {
+    clearInterval(timerId);
+    submitExam(true);
+  }
+}
+
+/* MOSTRAR PREGUNTA */
+
+function render() {
+
+  const q = exam.questions[idx];
+
+  $('counter').textContent =
+    `Pregunta ${idx+1} de ${exam.questions.length}`;
+
+  $('domainLabel').textContent = q.domain;
+
+  $('question').textContent = q.question;
+
+  $('bar').style.width =
+    ((idx+1) / exam.questions.length * 100) + '%';
+
+  $('options').innerHTML = '';
+
+  q.options.forEach((opt,i) => {
+
+    const label = document.createElement('label');
+
+    label.className =
+      'option' + (answers[q.id] === i ? ' selected' : '');
+
+    const radio = document.createElement('input');
+
+    radio.type = 'radio';
+    radio.name = 'answer';
+    radio.checked = answers[q.id] === i;
+
+    radio.onchange = () => {
+      answers[q.id] = i;
+      render();
+    };
+
+    const span = document.createElement('span');
+
+    span.textContent =
+      String.fromCharCode(65+i) + '. ' + opt;
+
+    label.append(radio,span);
+
+    $('options').append(label);
+  });
+
+  $('prev').disabled = idx === 0;
+
+  $('next').disabled =
+    idx === exam.questions.length - 1;
+
+  $('flag').textContent = flags[q.id]
+    ? '★ Marcada para revisar'
+    : '☆ Marcar para revisar';
+
+  renderGrid();
+}
+
+/* NAVEGADOR DE PREGUNTAS */
+
+function renderGrid() {
+
+  const grid = $('qgrid');
+
+  grid.innerHTML = '';
+
+  exam.questions.forEach((q,i) => {
+
+    const b = document.createElement('button');
+
+    b.className =
+      'qnum' +
+      (answers[q.id] !== undefined ? ' done' : '') +
+      (idx === i ? ' current' : '') +
+      (flags[q.id] ? ' flag' : '');
+
+    b.textContent = i + 1;
+
+    b.onclick = () => {
+      idx = i;
+      render();
+    };
+
+    grid.append(b);
+  });
+}
+
+/* NAVEGACIÓN */
+
+$('prev').onclick = () => {
+  if (idx > 0) {
+    idx--;
+    render();
+  }
+};
+
+$('next').onclick = () => {
+  if (idx < exam.questions.length - 1) {
+    idx++;
+    render();
+  }
+};
+
+$('flag').onclick = () => {
+  const id = exam.questions[idx].id;
+  flags[id] = !flags[id];
+  render();
+};
+
+$('toggleGrid').onclick = () => {
+  $('gridWrap').classList.toggle('hidden');
+};
+
+/* ENTREGAR EXAMEN */
+
+$('finish').onclick = () => {
+
+  const unanswered = exam.questions.filter(
+    q => answers[q.id] === undefined
+  ).length;
+
+  const msg = unanswered
+    ? `Tienes ${unanswered} pregunta(s) sin contestar. ¿Deseas entregar el examen de todos modos?`
+    : '¿Deseas entregar el examen ahora?';
+
+  if (confirm(msg)) {
+    submitExam(false);
+  }
+};
+
+async function submitExam(auto) {
+
+  if (submitting) return;
+
+  submitting = true;
+
+  clearInterval(timerId);
+
+  $('finish').disabled = true;
+
+  const ids = exam.questions.map(q => q.id);
+
+  try {
+
+    const r = await fetch(API_SUBMIT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+
+      body:JSON.stringify({
+        action:'submit',
+        studentName,
+        className,
+        answers,
+        questionIds:ids,
+        startedAt,
+        attemptId:crypto.randomUUID()
+      })
+    });
+
+    const data = await r.json();
+
+    if (!data.ok) {
+      throw new Error(
+        data.error || 'No se pudieron guardar los resultados.'
+      );
+    }
+
+    showResults(data);
+
+  } catch(e) {
+
+    $('finish').disabled = false;
+    submitting = false;
+
+    alert(
+      'No se pudo registrar tu resultado: ' +
+      e.message +
+      '. Verifica la conexión e intenta nuevamente.'
+    );
+  }
+}
+
+/* RESULTADOS */
+
+function showResults(d) {
+
+  show('results');
+
+  $('resultName').textContent =
+    'Estudiante: ' + d.studentName +
+    ' · Clase: ' + d.className;
+
+  $('resultPct').textContent =
+    d.percentage.toFixed(1) + '%';
+
+  $('resultScore').textContent =
+    `${d.correct} correctas de ${d.total} preguntas · ` +
+    `${Math.floor(d.elapsedSeconds/60)} min ` +
+    `${d.elapsedSeconds%60} s`;
+
+  $('saveStatus').textContent =
+    'Resultado registrado correctamente en Google Sheets. ID del intento: ' +
+    d.attemptId;
+
+  /* RENDIMIENTO POR ÁREA */
+
+  const box = $('breakdown');
+
+  box.innerHTML = '';
+
+  Object.entries(d.domainStats)
+    .sort((a,b) => a[0].localeCompare(b[0]))
+    .forEach(([name,v]) => {
+
+      const row = document.createElement('div');
+
+      row.className = 'domain-row';
+
+      const pct = Math.round(v.correct/v.total*100);
+
+      row.innerHTML =
+        `<span>${esc(name)}</span>` +
+        `<b>${v.correct}/${v.total} (${pct}%)</b>`;
+
+      box.append(row);
+    });
+
+  /* TEMAS PARA REFORZAR */
+
+  const weak = $('weakAreas');
+
+  weak.innerHTML = '';
+
+  if (!d.weakTopics.length) {
+
+    weak.textContent =
+      'Ningún tema quedó por debajo del umbral de 70% para refuerzo en este intento. Continúa repasando todas las áreas.';
+
+  } else {
+
+    d.weakTopics.forEach(t => {
+
+      const row = document.createElement('div');
+
+      row.className = 'feedback-card weak';
+
+      row.innerHTML =
+        `<b>${esc(t.name)}</b>` +
+        `<div><span class="pill">Reforzar · ${t.percentage}%</span> ` +
+        `<span class="muted small">${t.correct}/${t.total} correctas</span></div>`;
+
+      weak.append(row);
+    });
+  }
+
+  /* RETROALIMENTACIÓN INDIVIDUAL */
+
+  const items = $('itemFeedback');
+
+  items.innerHTML = '';
+
+  d.itemFeedback.forEach((it,i) => {
+
+    const card = document.createElement('article');
+
+    card.className =
+      'feedback-card ' + (it.isCorrect ? 'good' : 'weak');
+
+    const badge = it.isCorrect
+      ? '<span class="pill good">Correcta</span>'
+      : '<span class="pill">Necesita refuerzo</span>';
+
+    const chapters = (it.chapterRefs || [])
+      .map(c =>
+        `Capítulo ${esc(c.chapter)} — ${esc(c.title)}`
+      )
+      .join(' · ');
+
+    card.innerHTML = `
+      <div class="question-head">
+        <b>Pregunta ${i+1} · ${esc(it.domain)}</b>
+        ${badge}
+      </div>
+
+      <p><b>${esc(it.question)}</b></p>
+
+      <p class="small">
+        <b>Tu respuesta:</b> ${esc(it.selectedAnswer)}
+        <br>
+        <b>Respuesta correcta:</b> ${esc(it.correctAnswer)}
+      </p>
+
+      <p>${esc(it.explanation)}</p>
+
+      <p class="small">
+        <b>Refuerzo:</b> ${esc(it.reinforcement)}
+      </p>
+
+      <div class="chapter">
+        <b>Lectura en AAOS Primer Respondiente en Emergencias Médicas:</b>
+        ${chapters || 'Consulta la sección correspondiente a esta área.'}
+      </div>
+    `;
+
+    items.append(card);
+  });
+}
+
+/* PROTECCIÓN DE TEXTO DINÁMICO */
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g,c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+</script>
+
+</body>
+</html>
