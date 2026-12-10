@@ -1,551 +1,271 @@
-
 <!doctype html>
 <html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1f33">
 <title>IPR-R Primer Respondiente | Examen de práctica</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy:#10243a;
-  --blue:#1769aa;
-  --green:#16845b;
-  --red:#b83a3a;
-  --gold:#e5a32b;
-  --bg:#f3f6f9;
-  --panel:#ffffff;
-  --ink:#172536;
-  --muted:#617184;
-  --line:#d8e0e8;
-  --pale:#eef4f9;
-  --option-hover:#f8fbff;
-  --selected:#eef6ff;
-  --notice-bg:#fff8e7;
-  --notice-border:#ead7a2;
-  --weak-bg:#fffafa;
-  --done-bg:#e7f3ed;
-  --done-border:#8cc8a8;
-  --timer-bg:#10243a;
-  --shadow:0 8px 30px #18324a0c;
+:root{
+  --navy:#0c1f33; --blue:#1565a8; --blue-d:#0f4f87; --red:#d6362f; --green:#13805a; --gold:#e5a32b;
+  --bg:#eef2f6; --panel:#fff; --ink:#14263a; --muted:#5b6c7f; --line:#d6dee7; --pale:#e8eff6;
+  --hover:#f5f9fd; --sel:#e6f1fc; --notice:#fff7e2; --notice-b:#e8d49b; --weak:#fff6f5; --good:#f3faf6;
+  --done:#d9efe4; --done-b:#7fc3a0; --shadow:0 1px 2px #0c1f330d,0 12px 32px -12px #0c1f3322;
+  --disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
-
-[data-theme="dark"] {
-  --bg:#101923;
-  --panel:#192634;
-  --ink:#e8eef5;
-  --muted:#a7b5c5;
-  --line:#354657;
-  --pale:#243647;
-  --option-hover:#22364a;
-  --selected:#203c57;
-  --notice-bg:#3a3425;
-  --notice-border:#76643a;
-  --weak-bg:#382729;
-  --done-bg:#203d33;
-  --done-border:#39785c;
-  --timer-bg:#0b1420;
-  --shadow:0 8px 30px #00000025;
+[data-theme=dark]{
+  --bg:#0a141f; --panel:#13212f; --ink:#e7eef6; --muted:#9db0c3; --line:#2b3d50; --pale:#1c2d3f;
+  --hover:#192b3d; --sel:#183552; --notice:#31291a; --notice-b:#6e5d33; --weak:#2d1f21; --good:#14281f;
+  --done:#173a2c; --done-b:#2f7556; --blue:#4a9be0; --blue-d:#6aaeea; --shadow:0 12px 32px -12px #0008;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);transition:background .25s,color .25s;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+.muted{color:var(--muted)} .small{font-size:14px}
 
-* {box-sizing:border-box}
+/* Header with reflective chevron stripe */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(115deg,var(--red) 0 14px,#fff 14px 28px)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:34px;height:34px;flex:none}
+.brand{font:800 22px/1 var(--disp);letter-spacing:.04em}
+.sub{opacity:.7;font-size:12.5px;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.theme-btn{border:1px solid #ffffff44;border-radius:10px;padding:8px 13px;color:#fff;background:#ffffff14;font:600 13px var(--body);cursor:pointer}
+.theme-btn:hover{background:#ffffff28}
 
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.5 Inter,system-ui,Arial,sans-serif;
-  transition:background .2s,color .2s;
+.wrap{max-width:1120px;margin:0 auto;padding:30px 16px 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* Welcome */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
+.hero-l{background:var(--navy);color:#fff;padding:42px 38px;position:relative;overflow:hidden}
+.hero-l::before{content:"";position:absolute;right:-90px;bottom:-90px;width:380px;height:380px;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23fff'%3E%3Crect x='-9' y='-46' width='18' height='92' rx='3'/%3E%3Crect x='-9' y='-46' width='18' height='92' rx='3' transform='rotate(60)'/%3E%3Crect x='-9' y='-46' width='18' height='92' rx='3' transform='rotate(120)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+h1{font:800 clamp(40px,6vw,64px)/.95 var(--disp);margin:0 0 18px;letter-spacing:.005em;text-transform:uppercase}
+.hero-l p{max-width:46ch;color:#c8d6e4;margin:0 0 26px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;position:relative}
+.stat b{display:block;font:800 44px/1 var(--disp)}
+.stat span{font-size:13.5px;color:#aebfd0}
+.hero-r{padding:38px}
+h2{font:700 26px/1.1 var(--disp);margin:0 0 14px;letter-spacing:.01em}
+.field{display:block;font-weight:700;margin:18px 0 6px;font-size:15px}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;font:inherit;background:var(--panel);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px #1565a824}
+.notice{background:var(--notice);border:1px solid var(--notice-b);border-left:5px solid var(--gold);padding:12px 15px;border-radius:10px;margin:22px 0 4px;font-size:14.5px}
+.btn{border:0;border-radius:11px;padding:13px 22px;font:700 16px var(--body);cursor:pointer;background:var(--blue);color:#fff;transition:transform .1s,background .15s}
+.btn:hover{background:var(--blue-d)} .btn:active{transform:translateY(1px)}
+.btn.secondary{background:var(--pale);color:var(--ink)} .btn.secondary:hover{background:var(--line)}
+.btn.go{background:var(--green)} .btn.big{width:100%;margin-top:22px;padding:16px;font-size:17px;background:var(--red)}
+.btn.big:hover{background:#b92b25}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 0;font-weight:600}
+
+/* Exam */
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.main{padding:24px 28px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#candidate{font-size:18px}
+.timer{font:800 30px/1 var(--disp);font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;padding:9px 16px;border-radius:11px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.timer::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.timer.warn{background:var(--red)} .timer.warn::before{background:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.progress{height:7px;background:var(--pale);border-radius:20px;overflow:hidden;margin:16px 0 20px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),#3f9be0);width:0;border-radius:20px;transition:width .3s}
+.question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14.5px;flex-wrap:wrap}
+#counter{font:700 20px var(--disp);color:var(--ink);letter-spacing:.03em}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn.small{padding:8px 13px;font-size:14px}
+.question{font-size:22px;font-weight:700;margin:20px 0 22px;line-height:1.38;max-width:62ch}
+.option{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;margin:10px 0;cursor:pointer;transition:border-color .12s,background .12s}
+.option:hover{border-color:var(--blue);background:var(--hover)}
+.option.selected{border-color:var(--blue);background:var(--sel);box-shadow:inset 4px 0 0 var(--blue)}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.option:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.letter{flex:none;width:32px;height:32px;border-radius:9px;background:var(--pale);display:grid;place-items:center;font:800 17px var(--disp);color:var(--muted)}
+.option.selected .letter{background:var(--blue);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.kbd{font-size:12.5px;color:var(--muted);margin-top:16px}
+.side{padding:18px;position:sticky;top:96px}
+.side h3{font:700 18px var(--disp);margin:0 0 4px;letter-spacing:.03em}
+.qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px;max-height:52vh;overflow:auto;padding:2px}
+.qnum{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:7px 0;cursor:pointer;font:600 13px var(--body)}
+.qnum:hover{border-color:var(--blue)}
+.qnum.done{background:var(--done);border-color:var(--done-b)}
+.qnum.current{outline:2px solid var(--blue);outline-offset:1px;font-weight:800}
+.qnum.flag{box-shadow:inset 0 -4px var(--gold)}
+#toggleGrid{display:none}
+
+/* Results */
+.res{padding:34px 30px}
+.score-wrap{display:flex;gap:30px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.ring{position:relative;width:190px;height:190px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--pale)}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:515;stroke-dashoffset:515;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.result{position:absolute;inset:0;display:grid;place-items:center;font:800 54px var(--disp)}
+.domain-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;gap:16px}
+.bar{height:9px;background:var(--pale);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.bar i.low{background:var(--red)}
+.section-gap{margin-top:34px}
+.feedback-card{border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:12px 0}
+.feedback-card.weak{border-left:6px solid var(--red);background:var(--weak)}
+.feedback-card.good{border-left:6px solid var(--green);background:var(--good)}
+.pill{display:inline-block;border-radius:20px;padding:3px 11px;font-size:12.5px;font-weight:700;background:#fbdcda;color:#9c1c13;white-space:nowrap}
+.pill.good{background:#d8f1e4;color:#0f5c3f}
+.chapter{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.seg{display:inline-flex;background:var(--pale);border-radius:11px;padding:4px;gap:4px;margin:6px 0 10px}
+.seg button{border:0;background:none;padding:8px 15px;border-radius:8px;font:700 14px var(--body);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0003}
+.footer{font-size:12.5px;color:var(--muted);text-align:center;margin:26px auto 36px;max-width:70ch}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr} .hero-l,.hero-r{padding:28px 22px}
+  .exam-grid{grid-template-columns:1fr} .side{position:static}
+  #toggleGrid{display:inline-block} .qgrid{grid-template-columns:repeat(8,1fr)}
 }
-
-.top {
-  background:var(--navy);
-  color:white;
-  padding:17px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
+@media(max-width:560px){
+  .top{padding-left:14px;padding-right:14px} .sub.hide-m{display:none}
+  .main{padding:18px 16px} .question{font-size:19px} .qgrid{grid-template-columns:repeat(6,1fr)}
+  .domain-row{grid-template-columns:1fr auto} .domain-row .bar{grid-column:1/-1;order:3}
+  .brand{font-size:19px} .res{padding:24px 16px}
 }
-
-.brand {
-  font-weight:800;
-  letter-spacing:.02em;
-}
-
-.sub {
-  opacity:.75;
-  font-size:12px;
-}
-
-.top-actions {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.theme-btn {
-  border:1px solid #ffffff55;
-  border-radius:9px;
-  padding:9px 13px;
-  color:white;
-  background:#ffffff12;
-  font:600 13px inherit;
-  cursor:pointer;
-}
-
-.theme-btn:hover {
-  background:#ffffff25;
-}
-
-.wrap {
-  max-width:1050px;
-  margin:28px auto;
-  padding:0 16px;
-}
-
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:24px;
-  box-shadow:var(--shadow);
-}
-
-.hidden {display:none!important}
-
-h1 {
-  font-size:clamp(25px,4vw,36px);
-  line-height:1.15;
-  margin:0 0 12px;
-}
-
-h2 {
-  margin:0 0 12px;
-  font-size:22px;
-}
-
-p {margin-top:10px}
-
-.muted {color:var(--muted)}
-
-.field {
-  display:block;
-  font-weight:700;
-  margin:22px 0 7px;
-}
-
-input[type=text] {
-  width:100%;
-  max-width:500px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:13px;
-  font:inherit;
-  background:var(--panel);
-  color:var(--ink);
-}
-
-input[type=text]:focus {
-  outline:2px solid var(--blue);
-  outline-offset:2px;
-}
-
-.btn {
-  border:0;
-  border-radius:9px;
-  padding:12px 18px;
-  font:700 15px inherit;
-  cursor:pointer;
-  background:var(--blue);
-  color:white;
-}
-
-.btn.secondary {
-  background:var(--pale);
-  color:var(--ink);
-}
-
-.btn:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.notice {
-  background:var(--notice-bg);
-  border:1px solid var(--notice-border);
-  padding:13px 15px;
-  border-radius:10px;
-  margin:18px 0;
-}
-
-.meta {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-
-.timer {
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-  background:var(--timer-bg);
-  color:white;
-  padding:9px 14px;
-  border-radius:9px;
-}
-
-.progress {
-  height:8px;
-  background:var(--pale);
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0 20px;
-}
-
-.progress>div {
-  height:100%;
-  background:var(--blue);
-  width:0;
-}
-
-.question-head {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:center;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.question {
-  font-size:21px;
-  font-weight:700;
-  margin:18px 0 22px;
-  line-height:1.4;
-}
-
-.option {
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:14px;
-  margin:10px 0;
-  cursor:pointer;
-}
-
-.option:hover {
-  border-color:var(--blue);
-  background:var(--option-hover);
-}
-
-.option.selected {
-  border:2px solid var(--blue);
-  background:var(--selected);
-  padding:13px;
-}
-
-.option input {
-  margin-top:5px;
-  accent-color:var(--blue);
-}
-
-.nav {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:24px;
-  flex-wrap:wrap;
-}
-
-.qgrid {
-  display:grid;
-  grid-template-columns:repeat(10,1fr);
-  gap:7px;
-  margin-top:12px;
-}
-
-.qnum {
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:var(--panel);
-  color:var(--ink);
-  padding:8px 0;
-  cursor:pointer;
-}
-
-.qnum.done {
-  background:var(--done-bg);
-  border-color:var(--done-border);
-}
-
-.qnum.current {
-  outline:2px solid var(--blue);
-}
-
-.qnum.flag {
-  box-shadow:inset 0 -3px var(--gold);
-}
-
-.tools {
-  display:flex;
-  gap:8px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-
-.small {font-size:13px}
-
-.result {
-  font-size:46px;
-  font-weight:850;
-  color:var(--ink);
-}
-
-.domain-row {
-  display:flex;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  padding:10px 0;
-  gap:15px;
-}
-
-.feedback-card {
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:15px;
-  margin:12px 0;
-}
-
-.feedback-card.weak {
-  border-left:5px solid var(--red);
-  background:var(--weak-bg);
-}
-
-.feedback-card.good {
-  border-left:5px solid var(--green);
-}
-
-.pill {
-  display:inline-block;
-  border-radius:20px;
-  padding:3px 9px;
-  font-size:12px;
-  font-weight:800;
-  background:#fce1df;
-  color:#9c1c13;
-}
-
-.pill.good {
-  background:#e2f4eb;
-  color:#126443;
-}
-
-.chapter {
-  font-size:13px;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.section-gap {margin-top:28px}
-
-.footer {
-  font-size:12px;
-  color:var(--muted);
-  text-align:center;
-  margin:20px 0 35px;
-}
-
-@media(max-width:650px) {
-  .panel {padding:18px}
-  .qgrid {grid-template-columns:repeat(5,1fr)}
-  .question {font-size:18px}
-  .top {padding:14px}
-  .top-actions {gap:6px}
-  .theme-btn {padding:8px;font-size:12px}
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{.top,.theme-btn,.btn,.seg{display:none!important}.panel{box-shadow:none}}
 </style>
 </head>
-
 <body>
 
 <header class="top">
-  <div>
-    <div class="brand">IPR-R PRIMER RESPONDIENTE</div>
-    <div class="sub">Examen computarizado de práctica</div>
+  <div class="logo">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#fff"><rect x="-9" y="-46" width="18" height="92" rx="3"/><rect x="-9" y="-46" width="18" height="92" rx="3" transform="rotate(60)"/><rect x="-9" y="-46" width="18" height="92" rx="3" transform="rotate(120)"/></g></svg>
+    <div>
+      <div class="brand">IPR-R PRIMER RESPONDIENTE</div>
+      <div class="sub">Examen computarizado de práctica</div>
+    </div>
   </div>
-
   <div class="top-actions">
-    <div class="sub">Simulador educativo independiente</div>
-    <button id="themeToggle" class="theme-btn" type="button">
-      🌙 Modo oscuro
-    </button>
+    <div class="sub hide-m">Simulador educativo independiente</div>
+    <button id="themeToggle" class="theme-btn" type="button">🌙 Modo oscuro</button>
   </div>
 </header>
 
 <main class="wrap">
 
-<section id="welcome" class="panel">
-  <h1>Examen cognitivo de práctica</h1>
-
-  <p class="muted">
-    Examen de práctica basado en escenarios y en el temario
-    de IPR-R Primer Respondiente. Ingresa los datos del estudiante
-    para comenzar.
-  </p>
-
-  <div class="notice">
-    <b>Material exclusivamente educativo.</b>
-    Este no es un examen oficial de IPR/IBSC, no reproduce preguntas
-    protegidas ni otorga certificación. Las acciones clínicas deben
-    seguir la formación vigente, la dirección médica y los protocolos locales.
+<section id="welcome" class="panel hero">
+  <div class="hero-l">
+    <h1>Examen cognitivo de práctica</h1>
+    <p>Preguntas basadas en escenarios y en el temario de IPR-R Primer Respondiente. Practica con el mismo ritmo de un examen real y recibe retroalimentación detallada al terminar.</p>
+    <div class="stats">
+      <div class="stat"><b>150</b><span>preguntas</span></div>
+      <div class="stat"><b>90</b><span>minutos</span></div>
+      <div class="stat"><b>200</b><span>en el banco</span></div>
+    </div>
   </div>
+  <div class="hero-r">
+    <h2>Datos del estudiante</h2>
+    <label class="field" for="student" style="margin-top:6px">Nombre completo</label>
+    <input id="student" type="text" maxlength="100" placeholder="Ingresa el nombre completo" autocomplete="name">
 
-  <label class="field" for="student">
-    Nombre completo del estudiante
-  </label>
+    <label class="field" for="className">Clase / Grupo</label>
+    <input id="className" type="text" maxlength="100" value="REM Comayagua-2026" placeholder="Ejemplo: REM Comayagua-2026">
 
-  <input
-    id="student"
-    type="text"
-    maxlength="100"
-    placeholder="Ingresa el nombre completo"
-    autocomplete="name"
-  >
+    <p class="muted small" style="margin:14px 0 0">Verás una pregunta a la vez. Puedes volver atrás, cambiar respuestas y dejar preguntas sin contestar.</p>
 
-  <label class="field" for="className">
-    Clase / Grupo
-  </label>
+    <button id="start" class="btn big">Iniciar examen</button>
+    <p id="loadError" class="err" role="alert"></p>
 
-  <input
-    id="className"
-    type="text"
-    maxlength="100"
-    value="REM Comayagua-2026"
-    placeholder="Ejemplo: REM Comayagua-2026"
-  >
-
-  <p class="muted small">
-    El examen selecciona 150 preguntas de un banco de 200 preguntas
-    de práctica. Tiempo límite: 90 minutos. Se presenta una pregunta
-    a la vez. Puedes navegar entre preguntas, cambiar tus respuestas
-    y dejar preguntas sin contestar.
-  </p>
-
-  <button id="start" class="btn">
-    Iniciar examen
-  </button>
-
-  <p id="loadError" class="small" style="color:var(--red)"></p>
+    <div class="notice">
+      <b>Material exclusivamente educativo.</b> Este no es un examen oficial de IPR/IBSC, no reproduce preguntas protegidas ni otorga certificación. Las acciones clínicas deben seguir la formación vigente, la dirección médica y los protocolos locales.
+    </div>
+  </div>
 </section>
 
-<section id="exam" class="panel hidden">
+<section id="exam" class="hidden">
+  <div class="exam-grid">
+    <div class="panel main">
+      <div class="meta">
+        <div>
+          <b id="candidate"></b>
+          <div class="muted small" id="domainLabel"></div>
+        </div>
+        <div class="timer" id="timer" role="timer" aria-label="Tiempo restante">90:00</div>
+      </div>
 
-  <div class="meta">
+      <div class="progress"><div id="bar"></div></div>
+
+      <div class="question-head">
+        <span id="counter">Pregunta 1 de 150</span>
+        <div class="tools">
+          <button id="flag" class="btn secondary small" type="button">☆ Marcar para revisar</button>
+          <button id="toggleGrid" class="btn secondary small" type="button">Lista de preguntas</button>
+        </div>
+      </div>
+
+      <div id="question" class="question"></div>
+      <div id="options" role="radiogroup" aria-label="Opciones de respuesta"></div>
+
+      <div class="nav">
+        <button id="prev" class="btn secondary" type="button">← Anterior</button>
+        <div class="tools">
+          <button id="next" class="btn" type="button">Siguiente →</button>
+          <button id="finish" class="btn go" type="button">Entregar examen</button>
+        </div>
+      </div>
+      <div class="kbd">Atajos: teclas A–D para responder · flechas ← → para navegar · F para marcar</div>
+    </div>
+
+    <aside id="gridWrap" class="panel side">
+      <h3>Navegador de preguntas</h3>
+      <div class="muted small">Verde = contestada · Borde dorado = marcada</div>
+      <div class="qgrid" id="qgrid"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="results" class="panel res hidden">
+  <h1 style="color:var(--ink);font-size:clamp(34px,5vw,52px)">Examen finalizado</h1>
+  <p class="muted" id="resultName" style="margin:0"></p>
+
+  <div class="score-wrap">
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="82"/><circle class="fg" id="ringFg" cx="100" cy="100" r="82"/></svg>
+      <div class="result" id="resultPct">—</div>
+    </div>
     <div>
-      <b id="candidate"></b>
-      <div class="muted small" id="domainLabel"></div>
-    </div>
-
-    <div class="timer" id="timer">90:00</div>
-  </div>
-
-  <div class="progress">
-    <div id="bar"></div>
-  </div>
-
-  <div class="question-head">
-    <span id="counter">Pregunta 1 de 150</span>
-
-    <div class="tools">
-      <button id="flag" class="btn secondary small">
-        ☆ Marcar para revisar
-      </button>
-
-      <button id="toggleGrid" class="btn secondary small">
-        Lista de preguntas
-      </button>
+      <p id="resultScore" style="font-size:19px;font-weight:600;margin:0 0 12px"></p>
+      <div class="notice" id="saveStatus" style="margin:0">Guardando resultado…</div>
     </div>
   </div>
 
-  <div id="question" class="question"></div>
-  <div id="options"></div>
-
-  <div class="nav">
-    <button id="prev" class="btn secondary">Anterior</button>
-
-    <div class="tools">
-      <button id="next" class="btn">Siguiente</button>
-
-      <button id="finish" class="btn" style="background:#176c4b">
-        Entregar examen
-      </button>
-    </div>
-  </div>
-
-  <div id="gridWrap" class="hidden">
-    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-
-    <b>Navegador de preguntas</b>
-
-    <div class="muted small">
-      Verde = contestada · Subrayado dorado = marcada para revisar
-    </div>
-
-    <div class="qgrid" id="qgrid"></div>
-  </div>
-</section>
-
-<section id="results" class="panel hidden">
-
-  <h1>Examen finalizado</h1>
-
-  <p class="muted" id="resultName"></p>
-
-  <div class="result" id="resultPct">—</div>
-
-  <p id="resultScore"></p>
-
-  <div class="notice" id="saveStatus">
-    Guardando resultado…
-  </div>
-
-  <h2>Rendimiento por área de contenido</h2>
+  <h2 class="section-gap">Rendimiento por área de contenido</h2>
   <div id="breakdown"></div>
 
   <h2 class="section-gap">Temas prioritarios para reforzar</h2>
   <div id="weakAreas"></div>
 
   <h2 class="section-gap">Retroalimentación pregunta por pregunta</h2>
+  <p class="muted small" style="max-width:70ch">En cada pregunta, revisa la explicación y los capítulos relacionados del libro AAOS Primer Respondiente en Emergencias Médicas. Las referencias de capítulos son una guía de estudio.</p>
 
-  <p class="muted small">
-    En cada pregunta, revisa la explicación y los capítulos relacionados
-    del libro AAOS Primer Respondiente en Emergencias Médicas.
-    Las referencias de capítulos son una guía de estudio.
-  </p>
-
+  <div class="seg" id="filter" role="group" aria-label="Filtrar retroalimentación">
+    <button type="button" data-f="all" class="on">Todas</button>
+    <button type="button" data-f="weak">Por reforzar</button>
+    <button type="button" data-f="good">Correctas</button>
+  </div>
   <div id="itemFeedback"></div>
 
-  <p class="muted small">
-    Este puntaje es únicamente de práctica; no representa un resultado
-    oficial ni determina la aprobación de la certificación IPR.
-  </p>
-
-  <button class="btn" onclick="location.reload()">
-    Volver al inicio
-  </button>
+  <p class="muted small">Este puntaje es únicamente de práctica; no representa un resultado oficial ni determina la aprobación de la certificación IPR.</p>
+  <button class="btn" onclick="location.reload()">Volver al inicio</button>
 </section>
 
-<div class="footer">
-  Herramienta educativa de práctica · Sigue las guías clínicas vigentes
-  y los protocolos locales · Los resultados se guardan en la hoja de
-  cálculo de Google configurada.
-</div>
+<div class="footer">Herramienta educativa de práctica · Sigue las guías clínicas vigentes y los protocolos locales · Los resultados se guardan en la hoja de cálculo de Google configurada.</div>
 
 </main>
 
@@ -553,73 +273,36 @@ input[type=text]:focus {
 const API_EXAM = '/api/exam';
 const API_SUBMIT = '/api/submit';
 
-let exam = null;
-let idx = 0;
-let answers = {};
-let flags = {};
-let seconds = 5400;
-let startedAt = 0;
-let studentName = '';
-let className = '';
-let timerId = null;
-let submitting = false;
+let exam = null, idx = 0, answers = {}, flags = {}, seconds = 5400, startedAt = 0;
+let studentName = '', className = '', timerId = null, submitting = false, deadline = 0, inExam = false;
 
 const $ = id => document.getElementById(id);
 
 function show(id) {
-  ['welcome','exam','results'].forEach(x => {
-    $(x).classList.toggle('hidden', x !== id);
-  });
+  ['welcome','exam','results'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+  window.scrollTo({top:0});
 }
 
-/* MODO CLARO / OSCURO */
-
+/* TEMA: respeta la preferencia del sistema la primera vez */
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-
-  const button = $('themeToggle');
-
-  if (theme === 'dark') {
-    button.textContent = '☀️ Modo claro';
-  } else {
-    button.textContent = '🌙 Modo oscuro';
-  }
-
-  try {
-    localStorage.setItem('iprr-theme', theme);
-  } catch(e) {}
+  $('themeToggle').textContent = theme === 'dark' ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  try { localStorage.setItem('iprr-theme', theme); } catch(e) {}
 }
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('iprr-theme'); } catch(e) {}
+setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('themeToggle').onclick = () =>
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 
-let savedTheme = 'light';
-
-try {
-  savedTheme = localStorage.getItem('iprr-theme') || 'light';
-} catch(e) {}
-
-setTheme(savedTheme);
-
-$('themeToggle').onclick = () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  setTheme(current === 'dark' ? 'light' : 'dark');
-};
-
-/* INICIAR EXAMEN */
-
+/* INICIAR */
 $('start').onclick = async () => {
-
   studentName = $('student').value.trim();
-
   className = $('className').value.trim() || 'REM Comayagua-2026';
 
   if (studentName.length < 2) {
-    $('loadError').textContent =
-      'Por favor, ingresa el nombre completo del estudiante.';
-    return;
-  }
-
-  if (className.length < 1) {
-    $('loadError').textContent =
-      'Por favor, ingresa la clase o el grupo.';
+    $('loadError').textContent = 'Ingresa el nombre completo del estudiante.';
+    $('student').focus();
     return;
   }
 
@@ -629,382 +312,240 @@ $('start').onclick = async () => {
   try {
     const r = await fetch(API_EXAM);
     const data = await r.json();
-
-    if (!data.ok) {
-      throw new Error(data.error || 'No se pudo cargar el examen.');
-    }
-
+    if (!data.ok) throw new Error(data.error || 'No se pudo cargar el examen.');
     exam = data;
-
-    if (!Array.isArray(exam.questions) || exam.questions.length === 0) {
+    if (!Array.isArray(exam.questions) || exam.questions.length === 0)
       throw new Error('El servidor no devolvió preguntas.');
-    }
-
-    if (exam.questions.length !== 150) {
-      throw new Error(
-        `El servidor devolvió ${exam.questions.length} preguntas. Se esperaban 150.`
-      );
-    }
+    if (exam.questions.length !== 150)
+      throw new Error(`El servidor devolvió ${exam.questions.length} preguntas. Se esperaban 150.`);
 
     seconds = data.minutes * 60;
     startedAt = Date.now();
-
+    deadline = startedAt + seconds * 1000;
     $('candidate').textContent = studentName;
     $('loadError').textContent = '';
-
+    inExam = true;
     show('exam');
     render();
-
+    tick();
     timerId = setInterval(tick, 1000);
-
   } catch(e) {
     $('loadError').textContent = e.message;
     $('start').disabled = false;
   }
 };
 
-/* TEMPORIZADOR */
-
+/* TEMPORIZADOR (basado en hora límite, no se desfasa si la pestaña duerme) */
 function tick() {
-  seconds--;
-
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-
-  $('timer').textContent =
-    String(m).padStart(2,'0') + ':' +
-    String(s).padStart(2,'0');
-
-  if (seconds <= 300) {
-    $('timer').style.background = '#9b3333';
-  }
-
-  if (seconds <= 0) {
-    clearInterval(timerId);
-    submitExam(true);
-  }
+  seconds = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+  const m = Math.floor(seconds / 60), s = seconds % 60;
+  $('timer').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  $('timer').classList.toggle('warn', seconds <= 300);
+  if (seconds <= 0) { clearInterval(timerId); submitExam(true); }
 }
 
-/* MOSTRAR PREGUNTA */
-
+/* PREGUNTA */
 function render() {
-
   const q = exam.questions[idx];
-
-  $('counter').textContent =
-    `Pregunta ${idx+1} de ${exam.questions.length}`;
-
+  $('counter').textContent = `Pregunta ${idx+1} de ${exam.questions.length}`;
   $('domainLabel').textContent = q.domain;
-
   $('question').textContent = q.question;
-
-  $('bar').style.width =
-    ((idx+1) / exam.questions.length * 100) + '%';
-
+  $('bar').style.width = ((idx+1) / exam.questions.length * 100) + '%';
   $('options').innerHTML = '';
 
   q.options.forEach((opt,i) => {
-
     const label = document.createElement('label');
-
-    label.className =
-      'option' + (answers[q.id] === i ? ' selected' : '');
+    label.className = 'option' + (answers[q.id] === i ? ' selected' : '');
 
     const radio = document.createElement('input');
-
     radio.type = 'radio';
     radio.name = 'answer';
     radio.checked = answers[q.id] === i;
+    radio.onchange = () => { answers[q.id] = i; render(); };
 
-    radio.onchange = () => {
-      answers[q.id] = i;
-      render();
-    };
+    const badge = document.createElement('span');
+    badge.className = 'letter';
+    badge.textContent = String.fromCharCode(65+i);
 
     const span = document.createElement('span');
+    span.textContent = opt;
 
-    span.textContent =
-      String.fromCharCode(65+i) + '. ' + opt;
-
-    label.append(radio,span);
-
+    label.append(radio, badge, span);
     $('options').append(label);
   });
 
   $('prev').disabled = idx === 0;
-
-  $('next').disabled =
-    idx === exam.questions.length - 1;
-
-  $('flag').textContent = flags[q.id]
-    ? '★ Marcada para revisar'
-    : '☆ Marcar para revisar';
-
+  $('next').disabled = idx === exam.questions.length - 1;
+  $('flag').textContent = flags[q.id] ? '★ Marcada para revisar' : '☆ Marcar para revisar';
   renderGrid();
 }
 
-/* NAVEGADOR DE PREGUNTAS */
-
 function renderGrid() {
-
   const grid = $('qgrid');
-
   grid.innerHTML = '';
-
   exam.questions.forEach((q,i) => {
-
     const b = document.createElement('button');
-
-    b.className =
-      'qnum' +
-      (answers[q.id] !== undefined ? ' done' : '') +
-      (idx === i ? ' current' : '') +
-      (flags[q.id] ? ' flag' : '');
-
+    b.type = 'button';
+    b.className = 'qnum' + (answers[q.id] !== undefined ? ' done' : '') +
+      (idx === i ? ' current' : '') + (flags[q.id] ? ' flag' : '');
     b.textContent = i + 1;
-
-    b.onclick = () => {
-      idx = i;
-      render();
-    };
-
+    b.setAttribute('aria-label', `Pregunta ${i+1}` + (answers[q.id] !== undefined ? ', contestada' : '') + (flags[q.id] ? ', marcada' : ''));
+    b.onclick = () => { idx = i; render(); };
     grid.append(b);
   });
 }
 
 /* NAVEGACIÓN */
+const go = d => {
+  const n = idx + d;
+  if (n >= 0 && n < exam.questions.length) { idx = n; render(); }
+};
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('flag').onclick = () => { const id = exam.questions[idx].id; flags[id] = !flags[id]; render(); };
+$('toggleGrid').onclick = () => $('gridWrap').classList.toggle('hidden');
+if (matchMedia('(max-width:900px)').matches) $('gridWrap').classList.add('hidden');
 
-$('prev').onclick = () => {
-  if (idx > 0) {
-    idx--;
-    render();
+document.addEventListener('keydown', e => {
+  if (!inExam || submitting || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const q = exam.questions[idx];
+  if (k === 'arrowright') go(1);
+  else if (k === 'arrowleft') go(-1);
+  else if (k === 'f') { flags[q.id] = !flags[q.id]; render(); }
+  else if ('abcd'.includes(k) && k.length === 1) {
+    const i = k.charCodeAt(0) - 97;
+    if (i < q.options.length) { answers[q.id] = i; render(); }
   }
-};
+});
 
-$('next').onclick = () => {
-  if (idx < exam.questions.length - 1) {
-    idx++;
-    render();
-  }
-};
+window.addEventListener('beforeunload', e => {
+  if (inExam && !submitting) { e.preventDefault(); e.returnValue = ''; }
+});
 
-$('flag').onclick = () => {
-  const id = exam.questions[idx].id;
-  flags[id] = !flags[id];
-  render();
-};
-
-$('toggleGrid').onclick = () => {
-  $('gridWrap').classList.toggle('hidden');
-};
-
-/* ENTREGAR EXAMEN */
-
+/* ENTREGAR */
 $('finish').onclick = () => {
-
-  const unanswered = exam.questions.filter(
-    q => answers[q.id] === undefined
-  ).length;
-
+  const unanswered = exam.questions.filter(q => answers[q.id] === undefined).length;
   const msg = unanswered
     ? `Tienes ${unanswered} pregunta(s) sin contestar. ¿Deseas entregar el examen de todos modos?`
     : '¿Deseas entregar el examen ahora?';
-
-  if (confirm(msg)) {
-    submitExam(false);
-  }
+  if (confirm(msg)) submitExam(false);
 };
 
 async function submitExam(auto) {
-
   if (submitting) return;
-
   submitting = true;
-
   clearInterval(timerId);
-
   $('finish').disabled = true;
-
   const ids = exam.questions.map(q => q.id);
 
   try {
-
     const r = await fetch(API_SUBMIT, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-
       body:JSON.stringify({
-        action:'submit',
-        studentName,
-        className,
-        answers,
-        questionIds:ids,
-        startedAt,
-        attemptId:crypto.randomUUID()
+        action:'submit', studentName, className, answers,
+        questionIds:ids, startedAt, attemptId:crypto.randomUUID()
       })
     });
-
     const data = await r.json();
-
-    if (!data.ok) {
-      throw new Error(
-        data.error || 'No se pudieron guardar los resultados.'
-      );
-    }
-
+    if (!data.ok) throw new Error(data.error || 'No se pudieron guardar los resultados.');
+    inExam = false;
     showResults(data);
-
   } catch(e) {
-
     $('finish').disabled = false;
     submitting = false;
-
-    alert(
-      'No se pudo registrar tu resultado: ' +
-      e.message +
-      '. Verifica la conexión e intenta nuevamente.'
-    );
+    alert('No se pudo registrar tu resultado: ' + e.message + '. Verifica la conexión e intenta nuevamente.');
   }
 }
 
 /* RESULTADOS */
-
 function showResults(d) {
-
   show('results');
 
-  $('resultName').textContent =
-    'Estudiante: ' + d.studentName +
-    ' · Clase: ' + d.className;
-
-  $('resultPct').textContent =
-    d.percentage.toFixed(1) + '%';
-
+  $('resultName').textContent = 'Estudiante: ' + d.studentName + ' · Clase: ' + d.className;
+  $('resultPct').textContent = d.percentage.toFixed(1) + '%';
   $('resultScore').textContent =
-    `${d.correct} correctas de ${d.total} preguntas · ` +
-    `${Math.floor(d.elapsedSeconds/60)} min ` +
-    `${d.elapsedSeconds%60} s`;
+    `${d.correct} correctas de ${d.total} preguntas · ${Math.floor(d.elapsedSeconds/60)} min ${d.elapsedSeconds%60} s`;
+  $('saveStatus').textContent = 'Resultado registrado correctamente en Google Sheets. ID del intento: ' + d.attemptId;
 
-  $('saveStatus').textContent =
-    'Resultado registrado correctamente en Google Sheets. ID del intento: ' +
-    d.attemptId;
-
-  /* RENDIMIENTO POR ÁREA */
+  const fg = $('ringFg');
+  fg.style.stroke = d.percentage >= 70 ? 'var(--green)' : 'var(--red)';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    fg.style.strokeDashoffset = 515 * (1 - Math.min(100, d.percentage) / 100);
+  }));
 
   const box = $('breakdown');
-
   box.innerHTML = '';
-
   Object.entries(d.domainStats)
     .sort((a,b) => a[0].localeCompare(b[0]))
     .forEach(([name,v]) => {
-
+      const pct = Math.round(v.correct / v.total * 100);
       const row = document.createElement('div');
-
       row.className = 'domain-row';
-
-      const pct = Math.round(v.correct/v.total*100);
-
       row.innerHTML =
         `<span>${esc(name)}</span>` +
+        `<div class="bar"><i class="${pct < 70 ? 'low' : ''}" style="width:${pct}%"></i></div>` +
         `<b>${v.correct}/${v.total} (${pct}%)</b>`;
-
       box.append(row);
     });
 
-  /* TEMAS PARA REFORZAR */
-
   const weak = $('weakAreas');
-
   weak.innerHTML = '';
-
   if (!d.weakTopics.length) {
-
-    weak.textContent =
-      'Ningún tema quedó por debajo del umbral de 70% para refuerzo en este intento. Continúa repasando todas las áreas.';
-
+    weak.textContent = 'Ningún tema quedó por debajo del umbral de 70% para refuerzo en este intento. Continúa repasando todas las áreas.';
   } else {
-
     d.weakTopics.forEach(t => {
-
       const row = document.createElement('div');
-
       row.className = 'feedback-card weak';
-
       row.innerHTML =
         `<b>${esc(t.name)}</b>` +
-        `<div><span class="pill">Reforzar · ${t.percentage}%</span> ` +
-        `<span class="muted small">${t.correct}/${t.total} correctas</span></div>`;
-
+        `<div><span class="pill">Reforzar · ${esc(t.percentage)}%</span> ` +
+        `<span class="muted small">${esc(t.correct)}/${esc(t.total)} correctas</span></div>`;
       weak.append(row);
     });
   }
 
-  /* RETROALIMENTACIÓN INDIVIDUAL */
-
   const items = $('itemFeedback');
-
   items.innerHTML = '';
-
   d.itemFeedback.forEach((it,i) => {
-
     const card = document.createElement('article');
-
-    card.className =
-      'feedback-card ' + (it.isCorrect ? 'good' : 'weak');
+    card.className = 'feedback-card ' + (it.isCorrect ? 'good' : 'weak');
+    card.dataset.kind = it.isCorrect ? 'good' : 'weak';
 
     const badge = it.isCorrect
       ? '<span class="pill good">Correcta</span>'
       : '<span class="pill">Necesita refuerzo</span>';
-
     const chapters = (it.chapterRefs || [])
-      .map(c =>
-        `Capítulo ${esc(c.chapter)} — ${esc(c.title)}`
-      )
-      .join(' · ');
+      .map(c => `Capítulo ${esc(c.chapter)} — ${esc(c.title)}`).join(' · ');
 
     card.innerHTML = `
       <div class="question-head">
-        <b>Pregunta ${i+1} · ${esc(it.domain)}</b>
-        ${badge}
+        <b>Pregunta ${i+1} · ${esc(it.domain)}</b>${badge}
       </div>
-
       <p><b>${esc(it.question)}</b></p>
-
-      <p class="small">
-        <b>Tu respuesta:</b> ${esc(it.selectedAnswer)}
-        <br>
-        <b>Respuesta correcta:</b> ${esc(it.correctAnswer)}
-      </p>
-
+      <p class="small"><b>Tu respuesta:</b> ${esc(it.selectedAnswer)}<br><b>Respuesta correcta:</b> ${esc(it.correctAnswer)}</p>
       <p>${esc(it.explanation)}</p>
-
-      <p class="small">
-        <b>Refuerzo:</b> ${esc(it.reinforcement)}
-      </p>
-
-      <div class="chapter">
-        <b>Lectura en AAOS Primer Respondiente en Emergencias Médicas:</b>
-        ${chapters || 'Consulta la sección correspondiente a esta área.'}
-      </div>
-    `;
-
+      <p class="small"><b>Refuerzo:</b> ${esc(it.reinforcement)}</p>
+      <div class="chapter"><b>Lectura en AAOS Primer Respondiente en Emergencias Médicas:</b>
+        ${chapters || 'Consulta la sección correspondiente a esta área.'}</div>`;
     items.append(card);
   });
 }
 
-/* PROTECCIÓN DE TEXTO DINÁMICO */
+/* FILTRO DE RETROALIMENTACIÓN */
+$('filter').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  [...$('filter').children].forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#itemFeedback .feedback-card').forEach(c => {
+    c.classList.toggle('hidden', b.dataset.f !== 'all' && c.dataset.kind !== b.dataset.f);
+  });
+};
 
 function esc(v) {
-  return String(v ?? '').replace(/[&<>"']/g,c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
-
 </body>
 </html>
